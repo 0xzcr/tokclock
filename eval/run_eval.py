@@ -1,18 +1,4 @@
-"""
-Can you know how long a local LLM request will take before sending it?
 
-1. Warm up the model once (its load time is reported separately).
-2. Calibrate on a grid of prompt lengths x output lengths.
-3. Predict a set of held-out requests (random lengths, never seen in calibration) with
-   the two simple baselines and the fitted cost model; report the error of each.
-4. Prefix cache: send a long prompt, then the same prompt with a new question appended,
-   then the same prompt with its first word changed. Ollama only re-runs the tokens after
-   the longest cached prefix, so the order of a prompt's parts decides what you pay.
-
-Writes eval/results.json and prints the tables used in the README.
-
-    python -m eval.run_eval
-"""
 
 import itertools
 import json
